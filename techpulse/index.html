@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage slideshow sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy community newsletter for a Korean-American real-estate team
+   IDEA: a newsstand rack — each issue of 내집장만 stands as a printed cover you flip through
+   PICTURE: the cover carousel itself, large, at the top of the home page
+   COLOUR and TYPE: deep green field, white, coral accent; Noto Sans KR 900 for headings, Inter body
+   LAYOUT: site header → hero carousel band → four posting columns → footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1715);--ink:light-dark(#14201e,#e8efed);--soft:light-dark(#5b6b68,#9fb0ac);
+  --field:light-dark(#0f4c45,#0a2f2b);--fieldInk:#ffffff;--accent:#ff6f59;--line:light-dark(#dfe6e4,#22302d);--card:light-dark(#f4f7f6,#13211e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+header{background:var(--field);color:var(--fieldInk)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font:900 20px/1 "Noto Sans KR",sans-serif;letter-spacing:-.01em}
+.logo small{display:block;font:500 12px Inter,sans-serif;opacity:.75;margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{text-decoration:none;opacity:.9;padding:10px 0}nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--field);color:var(--fieldInk);padding-top:8px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{font:900 clamp(30px,4.6vw,48px)/1.05 "Noto Sans KR",sans-serif;margin:0;text-wrap:balance}
+.sub{margin:8px 0 0;opacity:.85;max-width:60ch}
+.ctrls{display:flex;gap:8px}
+button{font:600 15px Inter,sans-serif;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;padding:0 14px}
+button:hover{background:rgba(255,255,255,.12)}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rack{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 26px;scrollbar-width:thin}
+.issue{flex:0 0 clamp(200px,24vw,250px);scroll-snap-align:start;text-decoration:none;color:#14201e}
+.cover{aspect-ratio:3/4.2;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 18px 30px -12px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.2) inset;transition:transform .35s ease;padding:18px 16px;display:flex;flex-direction:column}
+.issue:hover .cover,.issue:focus-visible .cover{transform:translateY(-6px) rotate(-.6deg)}
+.issue:focus-visible{outline:none}.issue:focus-visible .cover{outline:3px solid var(--accent);outline-offset:4px}
+.mast{font:900 30px/1 "Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.mastE{font:600 12px Inter,sans-serif;margin-top:6px;opacity:.8}
+.vol{margin-top:auto;font:700 13px Inter,sans-serif;display:flex;justify-content:space-between;border-top:1.5px solid currentColor;padding-top:8px}
+.house{position:absolute;right:-18px;bottom:52px;width:72%;opacity:.95}
+.cap{color:#fff;margin-top:12px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.cap b{font-weight:600}.cap span{color:#ffd2c9;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dots button{min-width:12px;min-height:12px;width:12px;height:12px;padding:0;border-color:rgba(255,255,255,.6)}
+.dots button[aria-current=true]{background:var(--accent);border-color:var(--accent)}
+.dotrow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.play{font-size:13px;min-height:36px}
+h2{font:900 clamp(24px,3vw,32px)/1.1 "Noto Sans KR",sans-serif;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 26px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--card);border-radius:10px;padding:20px;display:flex;flex-direction:column}
+.col h3{font:700 19px/1.2 "Noto Sans KR",sans-serif;margin:0}
+.col .en{font-size:13px;color:var(--soft);margin:3px 0 14px}
+.post{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}
+.thumb{flex:0 0 56px;height:56px;border-radius:6px}
+.post p{margin:0;font-weight:600;line-height:1.35}.post small{color:var(--soft);font-size:13px}
+.more{margin-top:auto;padding-top:12px;font-weight:600;color:var(--accent);text-decoration:none}
+.how{border-top:1px solid var(--line)}
+.how ol{margin:0;padding-left:20px;max-width:70ch}.how li{margin:6px 0}
+footer{background:var(--field);color:#fff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(prefers-reduced-motion:reduce){.rack{scroll-behavior:auto}.cover{transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Sample homepage for review. Issue covers and post titles are placeholders; real content moves over from the current site.</div>
+<header><div class="bar">
+  <div class="logo">Your Team Name<small>Real estate · newsletter · blog</small></div>
+  <nav aria-label="Main"><a href="#">Home</a><a href="#">Residential</a><a href="#">Commercial</a><a href="#papers">내집장만 Newsletter</a><a href="#columns">Blog</a><a href="#">Agents</a><a href="#">Contact</a></nav>
+</div></header>
+
+<section class="hero band" id="papers" aria-roledescription="carousel" aria-label="내집장만 digital newsletter issues">
+<div class="wrap">
+  <div class="head">
+    <div><h1>내집장만 · My Home Project</h1><p class="sub">Every issue of the digital newsletter, newest first. Click a cover to read it.</p></div>
+    <div class="ctrls"><button id="prev" aria-label="Previous issues">←</button><button id="next" aria-label="Next issues">→</button></div>
+  </div>
+  <div class="rack" id="rack" tabindex="0"></div>
+  <div class="dotrow"><div class="dots" id="dots" aria-label="Choose issue"></div><button class="play" id="play" aria-pressed="true">Pause</button></div>
+</div>
+</section>
+
+<section class="band" id="columns">
+<div class="wrap">
+  <h2>칼럼 · Posting columns</h2>
+  <p class="lead">Each column is a WordPress category, so new posts appear here as soon as they're published.</p>
+  <div class="cols" id="cols"></div>
+</div>
+</section>
+
+<section class="band how">
+<div class="wrap">
+  <h2>Adding a new issue</h2>
+  <ol>
+    <li>In WordPress go to <b>Newsletter Issues → Add New</b>.</li>
+    <li>Type the title (for example "Vol. 97"), set the cover as the <b>Featured Image</b>, and paste the issuu or PDF link.</li>
+    <li>Click <b>Publish</b>. The new cover goes to the front of the slideshow automatically.</li>
+  </ol>
+</div>
+</section>
+
+<footer class="band"><div class="wrap"><span>© 2026 Your Team Name</span><span>Privacy Policy · Sitemap</span></div></footer>
+
+<script>
+{
+const pal=[["#ffe8e2","#ff6f59"],["#e3f1ee","#0f4c45"],["#fff3d6","#c98a00"],["#e6ecfb","#3456b8"],["#f1e6f7","#7a3e9d"],["#e8f4dc","#4b7f1e"]];
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const issues=Array.from({length:12},(_,i)=>{const v=96-i;const m=(11-i%12+12)%12;return{v,label:months[m]+" "+(i<12?2026-Math.floor(i/12):2025),c:pal[i%pal.length]}});
+const house=c=>`<svg class="house" viewBox="0 0 120 100" aria-hidden="true"><path d="M10 52 60 12l50 40v44H10z" fill="${c}" opacity=".18"/><path d="M22 54 60 24l38 30v38H22z" fill="${c}"/><path d="M14 56 60 20l46 36" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><rect x="52" y="64" width="16" height="28" fill="#fff" opacity=".85"/><rect x="30" y="60" width="14" height="12" fill="#fff" opacity=".6"/><rect x="76" y="60" width="14" height="12" fill="#fff" opacity=".6"/></svg>`;
+const rack=document.getElementById('rack'),dots=document.getElementById('dots');
+rack.innerHTML=issues.map((x,i)=>`<a class="issue" href="https://issuu.com" aria-label="Read Vol. ${x.v}, ${x.label}" data-i="${i}">
+ <div class="cover" style="background:${x.c[0]};color:${x.c[1]}"><div class="mast">내집장만</div><div class="mastE">MY HOME PROJECT</div>${house(x.c[1])}<div class="vol"><span>Vol. ${String(x.v).padStart(2,'0')}</span><span>${x.label}</span></div></div>
+ <div class="cap"><b>Vol. ${x.v}</b><span>Read →</span></div></a>`).join('');
+dots.innerHTML=issues.map((x,i)=>`<button aria-label="Go to Vol. ${x.v}" data-i="${i}"></button>`).join('');
+const items=[...rack.children],dbtn=[...dots.children];
+let cur=0;
+const go=i=>{cur=(i+items.length)%items.length;rack.scrollTo({left:items[cur].offsetLeft-rack.offsetLeft-4})};
+const sync=()=>{let best=0,d=1e9;items.forEach((el,i)=>{const dd=Math.abs(el.offsetLeft-rack.offsetLeft-4-rack.scrollLeft);if(dd<d){d=dd;best=i}});cur=best;dbtn.forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+rack.addEventListener('scroll',()=>{clearTimeout(rack._t);rack._t=setTimeout(sync,80)});
+const step=()=>Math.max(1,Math.floor(rack.clientWidth/(items[0].offsetWidth+22)));
+document.getElementById('prev').onclick=()=>{stop();go(cur-step())};
+document.getElementById('next').onclick=()=>{stop();go(cur+step()>=items.length?0:cur+step())};
+dots.onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}};
+rack.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stop();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();stop();go(cur-1)}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pb=document.getElementById('play');let timer=null;
+const start=()=>{timer=setInterval(()=>go(cur+1>=items.length-step()+1?0:cur+1),3500);pb.textContent='Pause';pb.setAttribute('aria-pressed','true')};
+function stop(){clearInterval(timer);timer=null;pb.textContent='Play';pb.setAttribute('aria-pressed','false')}
+pb.onclick=()=>timer?stop():start();
+rack.addEventListener('mouseenter',()=>{if(timer){clearInterval(timer);rack._paused=true}});
+rack.addEventListener('mouseleave',()=>{if(rack._paused){rack._paused=false;start()}});
+reduce?stop():start();sync();
+
+const cols=[
+ {k:"부동산 세미나",e:"Seminars",c:"#ff6f59",p:["2023 homebuyer seminar series","2022 seminar recap"]},
+ {k:"부동산 생생 정보",e:"Real estate updates",c:"#0f4c45",p:["Steps to owning your first home","How homes get priced","Understanding closing costs"]},
+ {k:"내집관리",e:"Home care",c:"#c98a00",p:["Looking after your water heater","Cleaning the range hood","Everyday uses for salt at home"]},
+ {k:"Local news & advice",e:"Local news",c:"#3456b8",p:["Trees on your property","What a backup offer means","Living with a shared driveway"]}];
+document.getElementById('cols').innerHTML=cols.map(c=>`<div class="col"><h3>${c.k}</h3><div class="en">${c.e}</div>
+ ${c.p.map(t=>`<a class="post" href="#"><span class="thumb" style="background:linear-gradient(135deg,${c.c},${c.c}55)"></span><span><p>${t}</p><small>Existing post</small></span></a>`).join('')}
+ <a class="more" href="#">All posts →</a></div>`).join('');
+}
+</script>
+</body>
+</html>
