@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home page sample v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident local real-estate team; a printed newsletter rack meets a modern agency site
+   IDEA: 내집장만 covers stand on a shelf; the featured issue opens like a magazine
+   PICTURE: the featured issue panel, large, above the fold
+   COLOUR: deep green field, warm paper, one coral accent; dark theme follows the same idea
+   TYPE: Noto Sans KR 900 for headings, Inter for body
+   LAYOUT: header, hero with two entry points, stats, featured issue, posts with filters, contact, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf6,#0c1513);--ink:light-dark(#152220,#e9f0ee);--soft:light-dark(#5a6a67,#9db0ab);
+  --field:light-dark(#0f4a43,#082a25);--paper:light-dark(#f1ece0,#14231f);--accent:#ff6f59;--accent-ink:#8f2b1b;
+  --line:light-dark(#dfe5e2,#22322e);--card:light-dark(#ffffff,#122019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.eyebrow{font:600 13px/1 Inter,sans-serif;letter-spacing:.02em;color:var(--accent-ink);margin:0 0 12px}
+@media(prefers-color-scheme:dark){.eyebrow{color:#ffb4a6}}
+:root[data-theme=dark] .eyebrow{color:#ffb4a6}
+h1,h2,h3{font-family:"Noto Sans KR",Inter,sans-serif;margin:0;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(34px,5.2vw,58px);line-height:1.05}
+h2{font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+h3{font-weight:700;font-size:18px;line-height:1.3}
+p{margin:0}
+
+/* buttons: 44px targets, visible focus */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#1d0d09}
+.btn:hover{filter:brightness(1.06)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{background:var(--field);color:#fff;position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:10px}
+.logo{font:900 19px/1.1 "Noto Sans KR",sans-serif}
+.logo small{display:block;font:500 12px Inter,sans-serif;opacity:.72;margin-top:3px}
+nav{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}
+nav a{text-decoration:none;opacity:.9;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{opacity:1;text-decoration:underline}
+.call{font-weight:600;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+/* hero */
+.hero{background:var(--field);color:#fff;padding-block:clamp(48px,7vw,96px) clamp(56px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero p.lead{margin-top:18px;font-size:clamp(16px,1.6vw,18px);opacity:.88;max-width:52ch}
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.entry a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);text-decoration:none;min-height:110px}
+.entry a:hover{background:rgba(255,255,255,.14)}
+.entry b{font:900 22px "Noto Sans KR",sans-serif}
+.entry span{font-size:14px;opacity:.8}
+.entry .arrow{margin-top:auto;color:#ffb4a6;font-weight:600}
+.hero-art{aspect-ratio:4/3.4;border-radius:18px;background:linear-gradient(160deg,#f1ece0,#e3d7bf);color:#152220;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.hero-art .k{font:600 13px Inter,sans-serif;letter-spacing:.02em;color:#5a4a3a}
+.hero-art .big{font:900 clamp(30px,4vw,48px)/1.02 "Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.hero-art .big em{font-style:normal;color:#c2412d}
+.hero-art .rule{border-top:2px solid #152220;padding-top:10px;display:flex;justify-content:space-between;font:600 13px Inter,sans-serif}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:26px 8px;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:900 clamp(30px,4vw,44px)/1 "Noto Sans KR",sans-serif;color:var(--field)}
+@media(prefers-color-scheme:dark){.stats b{color:#7fd0c2}}
+:root[data-theme=dark] .stats b{color:#7fd0c2}
+.stats span{font-size:14px;color:var(--soft)}
+
+/* featured issue */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.feat-cover{aspect-ratio:3/4.2;border-radius:6px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 26px 40px -18px rgba(0,0,0,.55);max-width:440px;width:100%;justify-self:center;transition:background .3s}
+.mast{font:900 clamp(30px,4vw,44px)/1 "Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.mastE{font:600 12px Inter,sans-serif;letter-spacing:.06em;margin-top:8px;opacity:.85}
+.feat-cover .art{margin-top:auto;position:relative;height:46%}
+.feat-cover .art svg{position:absolute;inset:0;width:100%;height:100%}
+.feat-cover .vol{font:700 14px Inter,sans-serif;border-top:2px solid currentColor;padding-top:10px;display:flex;justify-content:space-between;margin-top:12px}
+.feat-meta h2{margin-top:6px}
+.feat-meta .d{color:var(--soft);margin:10px 0 18px}
+.feat-meta ul{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:8px}
+.feat-meta li{padding-left:22px;position:relative}
+.feat-meta li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* newsletter rack */
+.rack-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ctrls{display:flex;gap:8px}
+.ctrls button{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.ctrls button:hover{background:rgba(127,127,127,.12)}
+.rack{position:relative;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 22px;scrollbar-width:thin}
+.issue{flex:0 0 clamp(170px,22vw,220px);scroll-snap-align:start;text-decoration:none;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.cover{aspect-ratio:3/4.2;border-radius:6px;position:relative;overflow:hidden;padding:16px 14px;display:flex;flex-direction:column;box-shadow:0 16px 26px -12px rgba(0,0,0,.55);transition:transform .3s ease}
+.issue:hover .cover,.issue[aria-pressed=true] .cover{transform:translateY(-6px)}
+.issue[aria-pressed=true] .cover{outline:3px solid var(--accent);outline-offset:4px}
+.cover .mast{font-size:24px}
+.cover .art{margin-top:auto;position:relative;height:44%}
+.cover .art svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .vol{font:700 12px Inter,sans-serif;border-top:1.5px solid currentColor;padding-top:6px;display:flex;justify-content:space-between}
+.issue .cap{margin-top:12px;font-size:14px;display:flex;justify-content:space-between;gap:8px;color:var(--ink)}
+.issue .cap span{color:var(--soft)}
+
+/* posts */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;overflow-x:auto;padding-bottom:4px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.post .pic{aspect-ratio:16/9;position:relative}
+.post .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.post .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post .tag{font:600 12px Inter,sans-serif;color:var(--accent-ink)}
+@media(prefers-color-scheme:dark){.post .tag{color:#ffb4a6}}
+:root[data-theme=dark] .post .tag{color:#ffb4a6}
+.post h3{font-size:17px}
+.post .meta{font-size:13px;color:var(--soft);margin-top:auto;padding-top:8px}
+.empty{color:var(--soft);padding:24px 0}
+
+/* contact */
+.contact{background:var(--field);color:#fff}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.contact p{opacity:.88;margin-top:14px;max-width:46ch}
+.contact dl{margin:24px 0 0;display:grid;gap:14px}
+.contact dt{font-size:13px;opacity:.7}
+.contact dd{margin:2px 0 0;font-size:17px;font-weight:600}
+form{display:grid;gap:12px;background:rgba(255,255,255,.08);padding:clamp(18px,3vw,28px);border-radius:16px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea,select{font:16px Inter,sans-serif;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.18);color:#fff;width:100%}
+textarea{min-height:110px;resize:vertical}
+select option{color:#152220}
+.ok{font-size:15px;color:#bff0e4;min-height:24px}
+
+footer{background:#082a25;color:rgba(255,255,255,.8);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:28px}
+footer nav a{font-size:14px}
+
+@media(max-width:900px){.hero-grid,.feat,.contact-grid{grid-template-columns:minmax(0,1fr)}.hero-art{max-width:520px}}
+@media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr)}.stats div{padding:20px 4px}.stats span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.rack{scroll-behavior:auto}.cover,.feat-cover{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">Your Team Name<small>Real estate · Newsletter · Blog</small></div>
+    <nav aria-label="Main">
+      <a href="#buy">Buying</a>
+      <a href="#sell">Selling</a>
+      <a href="#papers">내집장만</a>
+      <a href="#posts">Posts</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="call" href="tel:+17035550100">(703) 555-0100</a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" style="color:#ffb4a6">Sample content for review</p>
+      <h1 id="hero-title">집을 사실 때,<br>집을 파실 때.</h1>
+      <p class="lead">Whether you are buying your first home or selling a property you have loved for years, a local team walks you through every step in English and Korean.</p>
+      <div class="entry">
+        <a id="buy" href="#papers"><b>Buying a home</b><span>Search listings, get a plan, and learn what the closing costs.</span><span class="arrow">Start buying →</span></a>
+        <a id="sell" href="#contact"><b>Selling a home</b><span>Get a clear price view and a marketing plan.</span><span class="arrow">Get a valuation →</span></a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="k">Sample graphic</div>
+      <div class="big">Extraordinary homes,<br><em>one team.</em></div>
+      <div class="rule"><span>Buy · Sell · Learn</span><span>Vol. 96</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Team at a glance">
+  <div class="wrap" style="display:contents">
+    <div><b>12</b><span>Years in business</span></div>
+    <div><b>11</b><span>Agents</span></div>
+    <div><b>96</b><span>Newsletter issues</span></div>
+  </div>
+</section>
+
+<section class="band" id="papers" aria-labelledby="papers-title">
+  <div class="wrap">
+    <div class="rack-head">
+      <div>
+        <p class="eyebrow">Digital newsletter</p>
+        <h2 id="papers-title">내집장만 · My Home Project</h2>
+      </div>
+      <div class="ctrls" aria-label="Browse issues">
+        <button id="prev" aria-label="Previous issues">←</button>
+        <button id="next" aria-label="Next issues">→</button>
+      </div>
+    </div>
+
+    <div class="feat" aria-live="polite">
+      <div class="feat-cover" id="featCover"></div>
+      <div class="feat-meta">
+        <p class="eyebrow" id="featKicker">Featured issue</p>
+        <h2 id="featTitle"></h2>
+        <p class="d" id="featDate"></p>
+        <ul id="featList"></ul>
+        <div class="row">
+          <a class="btn solid" id="featRead" href="https://issuu.com" target="_blank" rel="noopener">Read this issue</a>
+          <a class="btn" href="https://issuu.com" target="_blank" rel="noopener">All issues</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rack" id="rack" role="listbox" aria-label="Issues, newest first" tabindex="0" style="margin-top:44px"></div>
+  </div>
+</section>
+
+<section class="band" id="posts" style="padding-top:0" aria-labelledby="posts-title">
+  <div class="wrap">
+    <p class="eyebrow">Posting columns</p>
+    <h2 id="posts-title" style="margin-bottom:22px">Latest from the team</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter posts by column"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No posts in this column yet.</p>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow" style="color:#ffb4a6">Contact</p>
+      <h2 id="contact-title">Talk with an agent</h2>
+      <p>Send a few details and an agent will reply within one business day. Sample form, no data is sent.</p>
+      <dl>
+        <div><dt>Phone</dt><dd>(703) 555-0100</dd></div>
+        <div><dt>Email</dt><dd>hello@example.com</dd></div>
+        <div><dt>Office</dt><dd>Sample street address, Virginia</dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>I want to
+        <select name="goal"><option>Buy a home</option><option>Sell a home</option><option>Ask a question</option></select>
+      </label>
+      <label>Message<textarea name="msg"></textarea></label>
+      <button class="btn solid" type="submit">Send message</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Your Team Name. All rights reserved.</span>
+    <nav aria-label="Footer"><a href="#">Privacy</a><a href="#">Sitemap</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const pal=[["#ffe8e2","#c2412d"],["#e3f1ee","#0f4a43"],["#fff3d6","#8a5a00"],["#e6ecfb","#2f4fa8"],["#f1e6f7","#6b3591"],["#e8f4dc","#3f6d17"]];
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const issues=Array.from({length:12},(_,i)=>({v:96-i,date:`${months[11-(i%12)]} ${i<12?2025:2024}`,c:pal[i%pal.length],
+  pts:["Market snapshot for the season","Tips for first-time buyers","What a backup offer means"].slice(0,2+(i%2))}));
+const house=(c,d)=>`<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M8 54 60 14l52 40v40H8z" fill="${c}" opacity=".16"/><path d="M20 56 60 26l40 30v36H20z" fill="${c}"/><rect x="50" y="66" width="20" height="26" fill="#fff" opacity=".85"/><rect x="28" y="62" width="14" height="12" fill="#fff" opacity=".6"/><rect x="78" y="62" width="14" height="12" fill="#fff" opacity=".6"/><path d="M0 92h120" stroke="${c}" stroke-width="2" opacity=".5"/>${d||""}</svg>`;
+
+const feat=document.getElementById('featCover');
+const rack=document.getElementById('rack');
+let cur=0;
+const paint=(i)=>{
+  const x=issues[i];
+  feat.style.background=x.c[0];feat.style.color=x.c[1];
+  feat.innerHTML=`<div class="mast">내집장만</div><div class="mastE">MY HOME PROJECT</div><div class="art">${house(x.c[1])}</div><div class="vol"><span>Vol. ${x.v}</span><span>${x.date}</span></div>`;
+  document.getElementById('featTitle').textContent=`Vol. ${x.v}`;
+  document.getElementById('featDate').textContent=x.date;
+  const ul=document.getElementById('featList');ul.innerHTML='';
+  ["Market snapshot for the season","Tips for first-time buyers","What a backup offer means"].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  document.getElementById('featRead').setAttribute('aria-label',`Read Vol. ${x.v}`);
+  [...rack.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  [...rack.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+};
+rack.innerHTML=issues.map((x,i)=>`<button class="issue" role="option" data-i="${i}" aria-label="Vol. ${x.v}, ${x.date}">
+  <div class="cover" style="background:${x.c[0]};color:${x.c[1]}"><div class="mast">내집장만</div><div class="mastE">MY HOME PROJECT</div><div class="art">${house(x.c[1])}</div><div class="vol"><span>Vol. ${x.v}</span><span>${x.date.split(' ')[0].slice(0,3)} ${x.date.split(' ')[1]}</span></div></div>
+  <div class="cap"><b>Vol. ${x.v}</b><span>${x.date}</span></div></button>`).join('');
+rack.addEventListener('click',e=>{const b=e.target.closest('.issue');if(b){cur=+b.dataset.i;paint(cur)}});
+rack.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){e.preventDefault();cur=Math.min(issues.length-1,cur+1);paint(cur);rack.children[cur].focus()}
+  if(e.key==='ArrowLeft'){e.preventDefault();cur=Math.max(0,cur-1);paint(cur);rack.children[cur].focus()}
+});
+const step=()=>Math.max(1,Math.floor(rack.clientWidth/(rack.children[0].offsetWidth+20)));
+document.getElementById('prev').onclick=()=>{cur=Math.max(0,cur-step());paint(cur);rack.children[cur].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+document.getElementById('next').onclick=()=>{cur=Math.min(issues.length-1,cur+step());paint(cur);rack.children[cur].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+paint(0);
+
+const posts=[
+ {c:"Seminars",t:"2023 homebuyer seminar series recap",d:"2023",c2:"#c2412d"},
+ {c:"Seminars",t:"Buying with a shared driveway: what to know",d:"2022",c2:"#c2412d"},
+ {c:"Real estate updates",t:"Should you make a backup offer on a house?",d:"Nov 2025",c2:"#2f4fa8"},
+ {c:"Real estate updates",t:"Steps to owning your first home",d:"2025",c2:"#2f4fa8"},
+ {c:"Real estate updates",t:"How homes get priced today",d:"2025",c2:"#2f4fa8"},
+ {c:"Home care",t:"Looking after your water heater",d:"2024",c2:"#3f6d17"},
+ {c:"Home care",t:"Cleaning and replacing the range hood",d:"2024",c2:"#3f6d17"},
+ {c:"Local news",t:"Trees on your property: when to act",d:"2025",c2:"#8a5a00"},
+ {c:"Local news",t:"Living with a shared driveway",d:"2025",c2:"#8a5a00"}];
+const cats=["All",...new Set(posts.map(p=>p.c))];
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),empty=document.getElementById('empty');
+const art=c=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="${c}" opacity=".12"/><circle cx="250" cy="48" r="26" fill="${c}" opacity=".35"/><path d="M0 140 90 96l60 36 70-52 100 60v40H0z" fill="${c}" opacity=".55"/><path d="M0 160 110 124l80 26 130-30v60H0z" fill="${c}"/></svg>`;
+const renderTabs=(active)=>{tabs.innerHTML=cats.map(c=>`<button aria-pressed="${c===active}" data-c="${c}">${c}</button>`).join('')};
+const renderPosts=(f)=>{
+  const list=posts.filter(p=>f==="All"||p.c===f);
+  grid.innerHTML=list.map(p=>`<a class="post" href="#"><div class="pic">${art(p.c2)}</div><div class="body"><span class="tag">${p.c}</span><h3>${p.t}</h3><span class="meta">${p.d} · Existing post</span></div></a>`).join('');
+  empty.hidden=list.length>0;
+};
+let filter="All";
+renderTabs(filter);renderPosts(filter);
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.c;renderTabs(filter);renderPosts(filter)});
+
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=form.name.value.trim();
+  ok.textContent=n?`Thanks, ${n}. This is a sample form, so nothing was sent.`:'Please add your name.';
+});
+}
+</script>
+</body>
+</html>
