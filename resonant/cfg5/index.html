@@ -63,6 +63,7 @@ aside{display:flex;flex-direction:column;background:#faf9f7;border-left:1px soli
 .step{display:none}.step.on{display:block}
 .sec{padding:16px 0 2px}
 .sec h3{font:600 10px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.note.warn{color:#a3470f;background:#fbeee4;border-radius:8px;padding:7px 10px;margin-top:8px}
 .sec h3 em{font-style:normal;letter-spacing:.04em;text-transform:none;font-weight:500}
 .note{font-size:12px;color:var(--muted);margin-top:9px}
 .note a{color:var(--ink)}
@@ -334,6 +335,11 @@ body.ready .load{opacity:0;pointer-events:none}
             <p class="note">The handle width never changes: the outer stripes always fill the rest. Inner stripes: at most 7 and 15 mm in total; maple veneer 0.6–3 mm, other woods 2–12 mm; neighbouring stripes must be different woods.</p>
           </div>
         </div>
+        <div class="sec"><h3>Inlay between the shells <em>1 mm wood strip</em></h3>
+          <div class="row" style="border:0;padding:0;gap:10px"><img id="inlaySw" alt="" style="width:34px;height:34px;border-radius:6px;object-fit:cover;flex:none"><select id="sInlay" aria-label="Inlay wood" style="flex:1"></select></div>
+          <p class="note warn" id="inlayWarn" hidden></p>
+          <p class="note">Inserted after both shells are glued to the blade: it hides the joint and makes sure each shell bonds to the blade. Usually a contrasting wood, often the same as the end cap.</p>
+        </div>
         <div class="sec"><h3>About this wood</h3><div id="woodInfo"></div></div>
         <button class="next" data-step="3">Next: build →</button><button class="back" data-step="1">Back</button>
       </div>
@@ -359,8 +365,8 @@ body.ready .load{opacity:0;pointer-events:none}
           <div class="row" style="border:0;padding-top:0"><select id="sFlag" aria-label="Flag"><option value="br">Brazil</option><option value="ch">Switzerland</option><option value="in">India</option><option value="de">Germany</option><option value="fr">France</option><option value="it">Italy</option><option value="jp">Japan</option><option value="se">Sweden</option></select></div>
         </div>
         <div class="sec"><h3>Engraving <em>blade face, serial area</em></h3>
-          <input type="text" id="tEng" maxlength="12" placeholder="Your name (max 12)" autocomplete="off">
-          <p class="note">Laser-engraved on the same line as the serial number, in the original CDM_NC lettering. The serial number shown is a sample; every blade gets its own.</p>
+          <input type="text" id="tEng" maxlength="12" placeholder="Your name (max 12)" autocomplete="off" style="text-transform:none">
+          <p class="note">Laser-engraved on the same line as the serial number, in the original CDM_NC lettering, upper and lower case. The line ends at a fixed point and grows to the left. The serial number shown is a sample; every blade gets its own.</p>
         </div>
         <button class="back" style="margin-left:0" data-step="3">Back</button>
       </div>
