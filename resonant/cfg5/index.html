@@ -39,6 +39,9 @@ main{position:fixed;top:58px;left:0;right:0;bottom:0;display:grid;grid-template-
 .views button:hover{color:var(--ink)}
 .views button.on{background:var(--ink);color:#fff}
 .views .sep{width:1px;background:var(--line);margin:4px 3px}
+#xLegend{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:3;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font:500 12px/1.2 Inter;color:var(--ink,#1b1a18);box-shadow:0 2px 10px rgba(0,0,0,.08);white-space:nowrap;pointer-events:none}
+#xLegend[hidden]{display:none}#xLegend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e8743b;vertical-align:-1px;margin-right:4px}
+#hotCard .tnav{display:none;gap:8px;margin-top:10px}body.touring #hotCard .tnav{display:flex}#hotCard .tnav button{font:600 12px Inter;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}#hotCard .tnav button:last-child{background:var(--ink,#1b1a18);color:#fff;border-color:transparent}
 .hint{position:absolute;left:0;right:0;bottom:66px;text-align:center;font:500 11px/1 Inter;color:var(--muted);z-index:2;pointer-events:none}
 #labs{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s}
 #labs.on{opacity:1}
@@ -127,17 +130,6 @@ details summary{cursor:pointer;font:600 12px Inter;margin-top:14px}
 .seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:8px;font:500 12px/1 Inter;color:var(--muted)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #pImg{width:100%;max-width:560px;display:block;margin:12px auto 0;border-radius:12px}
-#cmpWrap{position:relative;margin:12px auto 0;width:min(100%,420px);aspect-ratio:848/1430;border-radius:12px;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:none;background:#fff}
-#cmpWrap.wide{width:min(100%,760px);aspect-ratio:1016/753}
-#cmpWrap.side{width:100%;aspect-ratio:2576/966;cursor:default}
-#cmpWrap.side #cmpPhoto{width:50%}
-#cmpWrap.side #cmpRenderBox{left:50%}
-#cmpWrap.side #cmpBar{display:none}
-#cmpWrap.side .tag:last-of-type{right:10px}
-#cmpWrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-#cmpRenderBox{position:absolute;inset:0}
-#cmpBar{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);transform:translateX(-1px)}
-#cmpBar:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .tag{position:absolute;top:10px;padding:5px 9px;border-radius:7px;background:rgba(0,0,0,.6);color:#fff;font:600 10.5px/1 Inter;letter-spacing:.06em;pointer-events:none}
 .code{font:600 13px ui-monospace,Menlo,monospace;background:#f6f4f1;border-radius:10px;padding:12px;word-break:break-all;margin:10px 0}
 /* proposal page */
@@ -277,7 +269,6 @@ body.ready .load{opacity:0;pointer-events:none}
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#1c1916" stroke-width="1.6"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#1c1916" stroke-width="1.6"/><circle cx="16" cy="16" r="6" fill="none" stroke="#1c1916" stroke-width="1.6"/><circle cx="16" cy="16" r="2.4" fill="#e2630b"/></svg>
     <div><b>RESONANT</b><span>SWISS MADE BLADES</span></div>
   </div>
-    <div class="badge">Preview · 8 blades · 4 handle shapes</div>
 </header>
 
 <main>
@@ -289,12 +280,13 @@ body.ready .load{opacity:0;pointer-events:none}
     <div id="balTag"><div>Balance <b>–</b></div></div>
     <div id="abDiv"></div><div class="abL" id="abA"></div><div class="abL" id="abB"></div>
     <div id="introCap">ASSEMBLING · BLADE · 2 HANDLE HALVES · END CAP</div>
-    <div id="hotCard"><button class="x2" aria-label="Close">×</button><small>DETAIL</small><b></b><p></p></div>
+    <div id="hotCard"><button class="x2" aria-label="Close">×</button><small>DETAIL</small><b></b><p></p><div class="tnav"><button data-t="-1">‹ Back</button><button data-t="1">Next ›</button></div></div>
     <div class="crumb">Blades / <b>PALIS</b></div>
-    <div class="tl"><button class="pill" id="cmpBtn"><i></i>Compare with your photo<span class="long">&nbsp;· slider</span></button><button class="pill tour" id="tourBtn"><i></i>Guided tour</button></div>
+    <div class="tl"><button class="pill tour" id="tourBtn"><i></i>Guided tour</button></div>
     <div class="tr"><div class="seg bgsel" aria-label="Backdrop"><button data-bgm="studio" aria-pressed="true">Studio</button><button data-bgm="night">Night</button></div></div>
     <button class="iconbtn" id="fs" title="Fullscreen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1c1916" stroke-width="1.6"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg></button>
     <div id="toast"></div>
+    <div id="xLegend" hidden><b>X-ray</b> handle shells see-through · <i></i> hollow space inside the handle · <span id="xlSolid">solid handle: no hollow space</span></div>
     <div class="hint">Drag in any direction · scroll / pinch to zoom at the cursor · right-drag or two fingers to pan · double-click resets</div>
     <nav class="views" aria-label="Views">
       <button data-view="hero" class="on">3/4</button><button data-view="front">Front</button><button data-view="back">Back</button><button data-view="edge">Edge</button><button data-view="handle">Handle</button><button data-view="butt">Butt</button>
@@ -340,27 +332,27 @@ body.ready .load{opacity:0;pointer-events:none}
           <p class="note warn" id="inlayWarn" hidden></p>
           <p class="note">Inserted after both shells are glued to the blade: it hides the joint and makes sure each shell bonds to the blade. Usually a contrasting wood, often the same as the end cap.</p>
         </div>
+        <div class="sec"><h3>End cap <em>with the RESONANT medallion</em></h3>
+          <div class="grid4"><button class="chip" data-k="cap" data-v="hornbeam"><img src="tex/sw_cap_hornbeam.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Hornbeam</button><button class="chip" data-k="cap" data-v="padauk"><img src="tex/sw_cap_padauk.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Padauk</button><button class="chip" data-k="cap" data-v="ebony"><img src="tex/sw_cap_ebony.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Ebony</button><button class="chip" data-k="cap" data-v="bowwood"><img src="tex/sw_cap_bowwood.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Bowwood</button></div>
+          <p class="note">End-grain wood cap; the RESONANT medallion sits flush in its recess.</p>
+        </div>
+        <div class="sec"><h3>Finish</h3>
+          <div class="grid2"><button class="chip" data-k="finish" data-v="untreated">Untreated<small>matt, as sanded</small></button><button class="chip" data-k="finish" data-v="oiled">Oiled<small>deeper colour, satin</small></button></div>
+        </div>
         <div class="sec"><h3>About this wood</h3><div id="woodInfo"></div></div>
         <button class="next" data-step="3">Next: build →</button><button class="back" data-step="1">Back</button>
       </div>
       <div class="step" data-s="3">
         <div class="sec"><h3>Inside the handle <em>affects weight</em></h3>
           <div class="grid3"><button class="chip" data-k="core" data-v="solid">Solid<small>heavy · MAX</small></button><button class="chip" data-k="core" data-v="medium">Partly hollow<small>medium · MED</small></button><button class="chip" data-k="core" data-v="light">Max hollow<small>light · MIN</small></button></div>
-          <p class="note">The three handle bodies of your Fusion file: same outer shape, more or less wood inside. The cavity is shown in X-ray. Weight = blade body + handle volume × wood density + end cap.</p>
-          <label class="row" style="border:0;padding-bottom:0"><span>Show balance point on the blade<small>Centre of mass from your CAD and the wood densities</small></span><span class="sw"><input type="checkbox" id="balShow"><i></i></span></label>
-        </div>
-        <div class="sec"><h3>End cap <em>with the RESONANT medallion</em></h3>
-          <div class="grid4"><button class="chip" data-k="cap" data-v="hornbeam"><img src="tex/sw_cap_hornbeam.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Hornbeam</button><button class="chip" data-k="cap" data-v="padauk"><img src="tex/sw_cap_padauk.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Padauk</button><button class="chip" data-k="cap" data-v="ebony"><img src="tex/sw_cap_ebony.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Ebony</button><button class="chip" data-k="cap" data-v="bowwood"><img src="tex/sw_cap_bowwood.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:4px;margin-bottom:4px">Bowwood</button></div>
-          <p class="note">End-grain cap from your photos; the medallion sits flush in its 2 mm recess.</p>
-        </div>
-        <div class="sec"><h3>Finish</h3>
-          <div class="grid2"><button class="chip" data-k="finish" data-v="untreated">Untreated<small>matt, as sanded</small></button><button class="chip" data-k="finish" data-v="oiled">Oiled<small>deeper colour, satin</small></button></div>
+          <p class="note">Same outer shape, more or less wood inside the handle. X-ray shows the hollow space in orange. Lighter handle = more head-heavy balance.</p>
+          <label class="row" style="border:0;padding-bottom:0"><span>Show balance point on the blade<small>Calculated from the blade and handle construction and the wood densities</small></span><span class="sw"><input type="checkbox" id="balShow"><i></i></span></label>
         </div>
         <button class="next" data-step="4">Next: extras →</button><button class="back" data-step="2">Back</button>
       </div>
       <div class="step" data-s="4">
         <div class="sec"><h3>Details</h3>
-          <label class="row"><span>Model label<small>Epoxy plate on the front of the handle</small></span><span class="sw"><input type="checkbox" id="tLabel"><i></i></span></label>
+          <label class="row"><span>Model label<small>Sticker on the front of the handle</small></span><span class="sw"><input type="checkbox" id="tLabel"><i></i></span></label>
           <label class="row"><span>Flag<small>Epoxy badge on the back of the handle</small></span><span class="sw"><input type="checkbox" id="tFlag"><i></i></span></label>
           <div class="row" style="border:0;padding-top:0"><select id="sFlag" aria-label="Flag"><option value="br">Brazil</option><option value="ch">Switzerland</option><option value="in">India</option><option value="de">Germany</option><option value="fr">France</option><option value="it">Italy</option><option value="jp">Japan</option><option value="se">Sweden</option></select></div>
         </div>
@@ -380,14 +372,6 @@ body.ready .load{opacity:0;pointer-events:none}
   </aside>
 </main>
 
-<!-- compare -->
-<div class="modal" id="mCmp"><div class="box">
-  <button class="x" data-close>×</button>
-  <h2>Your photograph vs the live 3D render</h2>
-  <p class="sub" id="cmpSub">Same framing, millimetre for millimetre. Drag the line: left of it is your photo, right of it is the 3D model built from your STEP file.</p>
-  <div class="seg"><button data-cmp="front" aria-pressed="true">Front</button><button data-cmp="back">Back</button><button data-cmp="h2">Padauk handle · your photo</button></div>
-  <div id="cmpWrap"><img id="cmpPhoto" alt="Your photograph"><div id="cmpRenderBox"><img id="cmpRender" alt="3D render"></div><div id="cmpBar"></div><span class="tag" style="left:10px">PHOTO</span><span class="tag" style="right:10px">3D RENDER</span></div>
-</div></div>
 <!-- cart -->
 <div class="modal" id="mCart"><div class="box">
   <button class="x" data-close>×</button>
@@ -406,8 +390,9 @@ body.ready .load{opacity:0;pointer-events:none}
 <!-- image export -->
 <div class="modal" id="mPng"><div class="box" style="max-width:640px">
   <button class="x" data-close>×</button>
-  <h2>Product image</h2><p class="sub">3200 × 3200 px from the current view. Right-click or long-press the image to save it.</p>
-  <div class="seg"><button data-bg="studio" aria-pressed="true">Studio</button><button data-bg="white">White</button><button data-bg="transparent">Transparent</button></div>
+  <h2>Product image</h2><p class="sub"><span id="pSize">3200 px</span> from the current view. Right-click or long-press the image to save it.</p>
+  <div class="seg"><button data-fmt="view" aria-pressed="true">Viewer format</button><button data-fmt="square">Square</button></div>
+  <div class="seg" style="margin-top:8px"><button data-bg="studio" aria-pressed="true">Studio</button><button data-bg="white">White</button><button data-bg="transparent">Transparent</button></div>
   <button class="next" id="dl" style="margin:0 0 0 8px;padding:9px 13px">Download PNG</button>
   <img id="pImg" alt="Exported product image">
 </div></div>
