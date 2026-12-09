@@ -206,6 +206,8 @@ body.intro .views,body.intro .tl,body.intro .tr{opacity:.25;pointer-events:none}
 .abL{position:absolute;z-index:4;display:none;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px -14px rgba(0,0,0,.4);border:1px solid var(--line);max-width:calc(50% - 30px)}
 .abL i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px/1 Archivo}
 .abL b{display:block;font:700 13.5px/1.25 Archivo}
+.abL button{margin-top:8px;font:600 12px Inter;padding:5px 12px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer;pointer-events:auto}
+#resetBtn{float:right;font:600 11px Inter;letter-spacing:.04em;text-transform:none;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}#resetBtn:hover{border-color:var(--ink)}
 .abL span{display:block;font-size:11.5px;color:var(--muted)}
 .abL em{display:block;font-style:normal;font:600 12px/1.4 Inter;margin-top:3px}
 #abA{left:16px;top:56px}#abB{left:calc(50% + 16px);top:56px}
@@ -297,7 +299,7 @@ body.ready .load{opacity:0;pointer-events:none}
   <aside>
     <button id="sheetToggle" aria-label="Expand or collapse options"></button>
     <div class="ah">
-      <div class="k">RESONANT · BUILD YOUR BLADE</div>
+      <div class="k">RESONANT · BUILD YOUR BLADE<button id="resetBtn" type="button" title="Back to the initial configuration">Reset</button></div>
       <h1 id="ttl">PALIS Flared</h1>
       <div id="steps" role="tablist">
         <button data-s="1" aria-selected="true"><i>1</i><b>Blade</b><small id="s1v">PALIS</small></button>
@@ -324,7 +326,7 @@ body.ready .load{opacity:0;pointer-events:none}
             <div class="shead"><span>Stripes, left to right</span><b id="stot"></b></div>
             <div id="srows"></div>
             <div class="sfoot"><button id="sadd" type="button">+ Add stripe</button><label><input type="checkbox" id="ssym" checked> Symmetric</label></div>
-            <p class="note">The handle width never changes: the outer stripes always fill the rest. Inner stripes: at most 7 and 15 mm in total; maple veneer 0.6–3 mm, other woods 2–12 mm; neighbouring stripes must be different woods.</p>
+            <p class="note">The handle width never changes: the outer stripes always fill the rest. Inner stripes: at most 7 and 15 mm in total, each 1–12 mm in 0.5 mm steps; neighbouring stripes must be different woods.</p>
           </div>
         </div>
         <div class="sec"><h3>Inlay between the shells <em>1 mm wood strip</em></h3>
@@ -345,7 +347,7 @@ body.ready .load{opacity:0;pointer-events:none}
       <div class="step" data-s="3">
         <div class="sec"><h3>Inside the handle <em>affects weight</em></h3>
           <div class="grid3"><button class="chip" data-k="core" data-v="solid">Solid<small>heavy · MAX</small></button><button class="chip" data-k="core" data-v="medium">Partly hollow<small>medium · MED</small></button><button class="chip" data-k="core" data-v="light">Max hollow<small>light · MIN</small></button></div>
-          <p class="note">Same outer shape, more or less wood inside the handle. X-ray shows the hollow space in orange. Lighter handle = more head-heavy balance.</p>
+          <p class="note">Same outer shape, more or less wood inside. In this step the handle opens up: the two shells, the blade and the end cap move apart, and the hollow space (in the shells and through the blade) is shown in orange. A lighter handle = more head-heavy balance.</p>
           <label class="row" style="border:0;padding-bottom:0"><span>Show balance point on the blade<small>Calculated from the blade and handle construction and the wood densities</small></span><span class="sw"><input type="checkbox" id="balShow"><i></i></span></label>
         </div>
         <button class="next" data-step="4">Next: extras →</button><button class="back" data-step="2">Back</button>
