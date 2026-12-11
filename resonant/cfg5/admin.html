@@ -74,7 +74,7 @@ input.bad{border-color:#d33;background:#fff4f4}
 
 <section id="dens"><h2>Wood densities</h2><p class="h">kg/m³. Used for the handle and end-cap weight and for the balance point.</p><div class="scroll"><table id="tDens"></table></div></section>
 
-<section id="wh"><h2>Handle volume</h2><p class="h">mm³ of wood in the two shells, per handle shape and core. Handle weight = volume × density.</p><div class="scroll"><table id="tHandle"></table></div></section>
+<section id="wh"><h2>Handle volume</h2><p class="h">mm³ of wood in one handle shell, per handle shape and core. Handle weight = 2 shells × volume × density.</p><div class="scroll"><table id="tHandle"></table></div></section>
 
 <section id="wb"><h2>Blade weights</h2><p class="h">Grams, per model, handle shape and core (the core changes the cavity in the blade).</p><div class="scroll"><table id="tBlade"></table></div></section>
 
@@ -90,6 +90,7 @@ const SHAPES = ["Flared","Straight","Anatomic","Penhold"];
 const CORES = [["MIN","Max hollow"],["MED","Partly hollow"],["MAX","Solid"]];
 const CORE_K = {solid:"Solid",medium:"Partly hollow",light:"Max hollow"};
 const KEY = "resonantAdminPreview";
+const QS = new URLSearchParams(location.search), API = QS.get("api"), NONCE = QS.get("nonce");
 let C = null, dirty = false;
 const $ = (s) => document.querySelector(s);
 const toast = (t) => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2400); };
@@ -199,14 +200,30 @@ function render() {
 async function load(fromServer) {
   let c = null;
   if (!fromServer) try { c = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
-  if (!c) c = await fetch("config.json", {cache: "no-store"}).then((r) => r.json());
+  if (!c) c = await fetch(API || "config.json", {cache: "no-store", credentials: "same-origin"}).then((r) => r.json());
   C = c; render(); setDirty(false);
+}
+if (API) {
+  const b = document.createElement("button"); b.id = "bPub"; b.className = "pri"; b.textContent = "Publish";
+  b.title = "Save these values on the shop: the configurator uses them right away";
+  $("#bPrev").classList.remove("pri"); $("#bPrev").after(b);
+  $("#bDown").style.display = "none";
+  document.querySelector(".intro").innerHTML = "All prices, surcharges, densities and weights used by the configurator. <b>Save &amp; preview</b> lets you try changes in your browser only; <b>Publish</b> saves them on the shop and the configurator uses them right away.";
+  b.addEventListener("click", async () => {
+    if (document.querySelector("input.bad")) return toast("Please fix the fields marked in red first");
+    try {
+      const r = await fetch(API, {method: "POST", credentials: "same-origin", headers: {"Content-Type": "application/json", "X-WP-Nonce": NONCE || ""}, body: JSON.stringify(C)});
+      if (!r.ok) throw new Error(r.status);
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      setDirty(false); toast("Published · the configurator now uses these values");
+    } catch (e) { toast("Could not publish (" + e.message + "). Please reload and try again."); }
+  });
 }
 $("#bPrev").addEventListener("click", () => {
   if (document.querySelector("input.bad")) return toast("Please fix the fields marked in red first");
   try { localStorage.setItem(KEY, JSON.stringify(C)); } catch (e) { return toast("Could not save in this browser"); }
   setDirty(false); toast("Saved in this browser · opening the configurator");
-  window.open("index.html?preview=1", "resonant-preview");
+  window.open("index.html?preview=1" + (API ? "&cfg=" + encodeURIComponent(API) : ""), "resonant-preview");
 });
 $("#bDown").addEventListener("click", () => {
   if (document.querySelector("input.bad")) return toast("Please fix the fields marked in red first");
