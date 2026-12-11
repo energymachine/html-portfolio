@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RESONANT configurator · admin</title>
+<style>
+:root{--ink:#16130f;--mut:#7a7368;--line:#e4dfd6;--bg:#f6f4f0;--acc:#e8641c}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:15px;letter-spacing:.14em;margin:0;font-weight:700}
+header h1 span{font-weight:400;color:var(--mut);letter-spacing:.04em}
+header .sp{flex:1}
+button{font:inherit;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+button.pri{background:var(--ink);color:#fff}
+button:hover{opacity:.85}
+#dirty{color:var(--acc);font-size:12px;display:none}
+#dirty.on{display:inline}
+main{max-width:1180px;margin:0 auto;padding:22px 28px 80px}
+.intro{color:var(--mut);margin:0 0 18px;max-width:900px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+section h2{font-size:16px;margin:0 0 4px}
+section p.h{color:var(--mut);margin:0 0 14px;font-size:13px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+thead th{border-bottom:2px solid var(--line)}
+th.g{text-align:center;border-left:1px solid var(--line)}
+td.g{border-left:1px solid var(--line)}
+input[type=number],input[type=text],select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 7px;width:100%;min-width:64px;background:#fff}
+input[type=number]{text-align:right}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+input.bad{border-color:#d33;background:#fff4f4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 18px}
+.grid label{display:block;font-size:12px;color:var(--mut)}
+.grid label input,.grid label select{margin-top:4px;color:var(--ink)}
+.unit{color:var(--mut);font-size:12px;white-space:nowrap}
+.scroll{overflow-x:auto}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+.chk input{width:auto}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>RESONANT <span>· configurator admin</span></h1>
+  <span id="dirty">unsaved changes</span>
+  <span class="sp"></span>
+  <button id="bReset" title="Discard your changes and reload the published values">Discard changes</button>
+  <button id="bDown" title="Download the data file to publish it">Download config.json</button>
+  <button id="bPrev" class="pri" title="Save in this browser and open the configurator with these values">Save &amp; preview</button>
+</header>
+<main>
+<p class="intro">All prices, surcharges, densities and weights used by the configurator. Change any value, then <b>Save &amp; preview</b> to try it in the configurator (only in your browser). To publish, upload the downloaded <b>config.json</b> next to the configurator. On the live shop this panel sits in the WordPress admin and saves directly.</p>
+<nav>
+  <a href="#prices">Base prices</a><a href="#sur">Surcharges</a><a href="#tiers">Handle materials</a><a href="#opts">Options</a><a href="#stock">Stock configuration</a><a href="#dens">Densities</a><a href="#wh">Handle volume</a><a href="#wb">Blade weights</a><a href="#wo">Other weights</a>
+</nav>
+
+<section id="prices"><h2>Base prices</h2><p class="h">Price of each blade in its stock configuration.</p><div class="grid" id="gPrices"></div></section>
+
+<section id="sur"><h2>Surcharges</h2><p class="h">Individual manufacturing is charged once, whenever any option differs from the stock configuration below (the handle shape excepted), and disappears again when the blade is back to stock. Material and stripe surcharges are not cumulative: with custom stripes only the stripe surcharge applies.</p><div class="grid" id="gSur"></div></section>
+
+<section id="tiers"><h2>Handle materials</h2><p class="h">Price group of each handle wood. The group prices can be changed too.</p><div class="grid" id="gTierP"></div><div class="scroll" style="margin-top:14px"><table id="tTiers"></table></div></section>
+
+<section id="opts"><h2>Options</h2><p class="h">Everything here is included in the price at 0. A value above 0 adds it to the price.</p><div class="grid" id="gOpts"></div></section>
+
+<section id="stock"><h2>Stock configuration</h2><p class="h">The standard blade. Any difference (except the handle shape and the model) adds the individual manufacturing surcharge.</p><div class="grid" id="gStock"></div></section>
+
+<section id="dens"><h2>Wood densities</h2><p class="h">kg/m³. Used for the handle and end-cap weight and for the balance point.</p><div class="scroll"><table id="tDens"></table></div></section>
+
+<section id="wh"><h2>Handle volume</h2><p class="h">mm³ of wood in the two shells, per handle shape and core. Handle weight = volume × density.</p><div class="scroll"><table id="tHandle"></table></div></section>
+
+<section id="wb"><h2>Blade weights</h2><p class="h">Grams, per model, handle shape and core (the core changes the cavity in the blade).</p><div class="scroll"><table id="tBlade"></table></div></section>
+
+<section id="wo"><h2>Other weights</h2><p class="h">End-cap volume per shape (mm³, weight = volume × end-cap density) and small parts (g).</p><div class="scroll"><table id="tButt"></table></div><div class="grid" id="gOther" style="margin-top:14px"></div></section>
+</main>
+<div id="toast"></div>
+<script>
+(() => {
+const WOODS = {saraifo:"SaRaiFo (black)",cherry:"European cherry",hornbeam:"Hornbeam",oak:"European oak",walnut:"European walnut",maple:"Curly maple",pearwood:"Pearwood",plumwood:"Plumwood",zebrano:"Zebrano",padauk:"Padauk",boxwood:"Boxwood"};
+const CAPS = {ebony:"Ebony",bowwood:"Boxwood",padauk:"Padauk",hornbeam:"Hornbeam"};
+const INLAYS = Object.assign({}, WOODS, {ebony:"Ebony"});
+const SHAPES = ["Flared","Straight","Anatomic","Penhold"];
+const CORES = [["MIN","Max hollow"],["MED","Partly hollow"],["MAX","Solid"]];
+const CORE_K = {solid:"Solid",medium:"Partly hollow",light:"Max hollow"};
+const KEY = "resonantAdminPreview";
+let C = null, dirty = false;
+const $ = (s) => document.querySelector(s);
+const toast = (t) => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2400); };
+const setDirty = (v) => { dirty = v; $("#dirty").classList.toggle("on", v); };
+// generic bound number input: obj[key]
+function num(obj, key, step = "any") {
+  const i = document.createElement("input"); i.type = "number"; i.step = step; i.value = obj[key];
+  i.addEventListener("input", () => { const v = parseFloat(i.value); const ok = i.value !== "" && isFinite(v) && v >= 0; i.classList.toggle("bad", !ok); if (ok) { obj[key] = v; setDirty(true); } });
+  return i;
+}
+function field(label, input, unit) {
+  const l = document.createElement("label"); l.textContent = label + (unit ? " (" + unit + ")" : ""); l.appendChild(input); return l;
+}
+function sel(obj, key, opts) {
+  const s = document.createElement("select");
+  for (const [v, t] of Object.entries(opts)) { const o = document.createElement("option"); o.value = v; o.textContent = t; s.appendChild(o); }
+  s.value = obj[key]; s.addEventListener("change", () => { obj[key] = s.value; setDirty(true); }); return s;
+}
+function chk(obj, key, text) {
+  const l = document.createElement("label"); l.className = "chk"; const i = document.createElement("input"); i.type = "checkbox"; i.checked = !!obj[key];
+  i.addEventListener("change", () => { obj[key] = i.checked; setDirty(true); }); l.append(i, document.createTextNode(text)); return l;
+}
+function render() {
+  const cur = C.currency || "CHF";
+  // base prices
+  const gp = $("#gPrices"); gp.innerHTML = "";
+  for (const m of Object.keys(C.basePrice)) gp.appendChild(field(m, num(C.basePrice, m, 1), cur));
+  // surcharges
+  const gs = $("#gSur"); gs.innerHTML = "";
+  gs.appendChild(field("Individual manufacturing", num(C.surcharge, "individual", 1), cur));
+  gs.appendChild(field("Custom stripes", num(C.surcharge, "stripes", 1), cur));
+  gs.appendChild(field("Custom stripes with premium wood", num(C.surcharge, "stripesPremium", 1), cur));
+  { const box = document.createElement("label"); box.textContent = "Premium stripe woods (any one stripe is enough)";
+    const wrap = document.createElement("div"); wrap.style.marginTop = "6px";
+    for (const [w, n] of Object.entries(INLAYS)) { const o = {v: C.surcharge.stripesPremiumWoods.includes(w)}; const c = chk(o, "v", n);
+      c.querySelector("input").addEventListener("change", (e) => { const L = C.surcharge.stripesPremiumWoods; const i = L.indexOf(w); if (e.target.checked && i < 0) L.push(w); if (!e.target.checked && i >= 0) L.splice(i, 1); setDirty(true); });
+      wrap.appendChild(c); }
+    box.appendChild(wrap); gs.appendChild(box); }
+  // tiers
+  const gt = $("#gTierP"); gt.innerHTML = "";
+  C.handleTiers.forEach((t) => gt.appendChild(field(t.name, num(t, "price", 1), cur)));
+  const tt = $("#tTiers"); tt.innerHTML = "<thead><tr><th>Handle wood</th><th>Price group</th></tr></thead>";
+  const tb = document.createElement("tbody");
+  for (const [w, n] of Object.entries(WOODS)) {
+    const tr = document.createElement("tr"); const td1 = document.createElement("td"); td1.textContent = n; const td2 = document.createElement("td");
+    const s = document.createElement("select"); C.handleTiers.forEach((t, i) => { const o = document.createElement("option"); o.value = i; o.textContent = t.name; s.appendChild(o); });
+    s.value = Math.max(0, C.handleTiers.findIndex((t) => t.woods.includes(w)));
+    s.addEventListener("change", () => { C.handleTiers.forEach((t) => { t.woods = t.woods.filter((x) => x !== w); }); C.handleTiers[+s.value].woods.push(w); setDirty(true); });
+    td2.appendChild(s); tr.append(td1, td2); tb.appendChild(tr);
+  }
+  tt.appendChild(tb);
+  // options
+  const go = $("#gOpts"); go.innerHTML = ""; const op = C.optionPrice;
+  for (const [k, n] of Object.entries(CORE_K)) go.appendChild(field("Core: " + n, num(op.core, k, 1), cur));
+  go.appendChild(field("Finish: untreated", num(op.finish, "untreated", 1), cur));
+  go.appendChild(field("Finish: oiled", num(op.finish, "oiled", 1), cur));
+  go.appendChild(field("Model label", num(op, "label", 1), cur));
+  go.appendChild(field("Flag badge", num(op, "flag", 1), cur));
+  go.appendChild(field("Personalised engraving", num(op, "engraving", 1), cur));
+  go.appendChild(field("Inlay between the shells", num(op, "inlay", 1), cur));
+  // stock
+  const gk = $("#gStock"); gk.innerHTML = ""; const st = C.stock;
+  gk.appendChild(field("Handle wood", sel(st, "design", WOODS)));
+  gk.appendChild(field("Core", sel(st, "core", CORE_K)));
+  gk.appendChild(field("Finish", sel(st, "finish", {untreated:"Untreated", oiled:"Oiled"})));
+  gk.appendChild(field("End cap", sel(st, "cap", CAPS)));
+  gk.appendChild(field("Inlay", sel(st, "inlay", INLAYS)));
+  { const t = document.createElement("input"); t.type = "text"; t.value = st.flagC; t.addEventListener("input", () => { st.flagC = t.value.trim(); setDirty(true); }); gk.appendChild(field("Flag code (f00 = Switzerland)", t)); }
+  { const d = document.createElement("div"); d.append(chk(st, "label", "Model label on"), chk(st, "flag", "Flag badge on")); gk.appendChild(d); }
+  // densities
+  const td = $("#tDens"); td.innerHTML = "<thead><tr><th>Wood</th><th>Handle</th><th>End cap</th><th></th></tr></thead>";
+  const db = document.createElement("tbody"); const all = Object.assign({}, WOODS, {ebony:"Ebony"});
+  for (const [w, n] of Object.entries(all)) {
+    const tr = document.createElement("tr"); const a = document.createElement("td"); a.textContent = n; tr.appendChild(a);
+    const b = document.createElement("td"); if (C.density.handle[w] != null) b.appendChild(num(C.density.handle, w)); tr.appendChild(b);
+    const ck = w === "boxwood" ? "bowwood" : w; const c = document.createElement("td"); if (C.density.cap[ck] != null) c.appendChild(num(C.density.cap, ck)); tr.appendChild(c);
+    const u = document.createElement("td"); u.className = "unit"; u.textContent = "kg/m³"; tr.appendChild(u); db.appendChild(tr);
+  }
+  td.appendChild(db);
+  // handle volume
+  const th = $("#tHandle"); th.innerHTML = "";
+  th.innerHTML = "<thead><tr><th></th>" + CORES.map(([, n]) => `<th class="g">${n}</th>`).join("") + "<th></th></tr></thead>";
+  const hb = document.createElement("tbody");
+  for (const s of SHAPES) { const tr = document.createElement("tr"); const a = document.createElement("th"); a.textContent = s; tr.appendChild(a);
+    for (const [c] of CORES) { const d = document.createElement("td"); d.className = "g"; d.appendChild(num(C.weight.handleVolume[s], c)); tr.appendChild(d); }
+    const u = document.createElement("td"); u.className = "unit"; u.textContent = "mm³"; tr.appendChild(u); hb.appendChild(tr); }
+  th.appendChild(hb);
+  // blade weights
+  const tbl = $("#tBlade");
+  tbl.innerHTML = "<thead><tr><th></th>" + SHAPES.map((s) => `<th class="g" colspan="3">${s}</th>`).join("") + "</tr><tr><th>Model</th>" + SHAPES.map(() => CORES.map(([, n], i) => `<th class="${i ? "" : "g"}" style="font-weight:500">${n.replace(" hollow", "")}</th>`).join("")).join("") + "</tr></thead>";
+  const bb = document.createElement("tbody");
+  for (const m of Object.keys(C.weight.blade)) { const tr = document.createElement("tr"); const a = document.createElement("th"); a.textContent = m; tr.appendChild(a);
+    for (const s of SHAPES) CORES.forEach(([c], i) => { const d = document.createElement("td"); if (!i) d.className = "g"; d.appendChild(num(C.weight.blade[m][s], c)); tr.appendChild(d); });
+    bb.appendChild(tr); }
+  tbl.appendChild(bb);
+  // butt + other
+  const tbt = $("#tButt"); tbt.innerHTML = "<thead><tr><th>End-cap volume</th>" + SHAPES.map((s) => `<th class="g">${s}</th>`).join("") + "<th></th></tr></thead>";
+  const btr = document.createElement("tr"); const bh = document.createElement("th"); bh.textContent = "Volume"; btr.appendChild(bh);
+  for (const s of SHAPES) { const d = document.createElement("td"); d.className = "g"; d.appendChild(num(C.weight.buttVolume, s)); btr.appendChild(d); }
+  const bu = document.createElement("td"); bu.className = "unit"; bu.textContent = "mm³"; btr.appendChild(bu);
+  const tbb = document.createElement("tbody"); tbb.appendChild(btr); tbt.appendChild(tbb);
+  const gO = $("#gOther"); gO.innerHTML = "";
+  gO.appendChild(field("Model label", num(C.weight, "label"), "g"));
+  gO.appendChild(field("Flag badge", num(C.weight, "flag"), "g"));
+  gO.appendChild(field("Oil finish", num(C.weight, "finishOil"), "g"));
+}
+async function load(fromServer) {
+  let c = null;
+  if (!fromServer) try { c = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (!c) c = await fetch("config.json", {cache: "no-store"}).then((r) => r.json());
+  C = c; render(); setDirty(false);
+}
+$("#bPrev").addEventListener("click", () => {
+  if (document.querySelector("input.bad")) return toast("Please fix the fields marked in red first");
+  try { localStorage.setItem(KEY, JSON.stringify(C)); } catch (e) { return toast("Could not save in this browser"); }
+  setDirty(false); toast("Saved in this browser · opening the configurator");
+  window.open("index.html?preview=1", "resonant-preview");
+});
+$("#bDown").addEventListener("click", () => {
+  if (document.querySelector("input.bad")) return toast("Please fix the fields marked in red first");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(C, null, 1)], {type: "application/json"}));
+  a.download = "config.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("#bReset").addEventListener("click", async () => {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  await load(true); toast("Published values reloaded");
+});
+addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+load(false).catch(() => toast("Could not load config.json"));
+})();
+</script>
+</body>
+</html>

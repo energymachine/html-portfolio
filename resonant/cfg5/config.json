@@ -1,0 +1,312 @@
+{
+ "_about": "RESONANT configurator data. Edited in admin.html. Prices in CHF, densities in kg/m3, volumes in mm3, weights in g.",
+ "currency": "CHF",
+ "basePrice": {
+  "OPUS 1": 189,
+  "PALIS": 169,
+  "WAVE C": 179,
+  "PULSE C": 199,
+  "ARION IN": 209,
+  "ARION OUT": 209,
+  "ZERION IN": 219,
+  "ZERION OUT": 219
+ },
+ "surcharge": {
+  "individual": 50,
+  "stripes": 30,
+  "stripesPremium": 50,
+  "stripesPremiumWoods": [
+   "boxwood",
+   "ebony"
+  ]
+ },
+ "handleTiers": [
+  {
+   "name": "Standard",
+   "price": 0,
+   "woods": [
+    "saraifo",
+    "cherry",
+    "hornbeam",
+    "oak"
+   ]
+  },
+  {
+   "name": "Selection",
+   "price": 20,
+   "woods": [
+    "walnut",
+    "maple",
+    "pearwood",
+    "plumwood",
+    "zebrano",
+    "padauk"
+   ]
+  },
+  {
+   "name": "Premium",
+   "price": 50,
+   "woods": [
+    "boxwood"
+   ]
+  }
+ ],
+ "optionPrice": {
+  "core": {
+   "solid": 0,
+   "medium": 0,
+   "light": 0
+  },
+  "finish": {
+   "untreated": 0,
+   "oiled": 0
+  },
+  "label": 0,
+  "flag": 0,
+  "engraving": 0,
+  "inlay": 0
+ },
+ "stock": {
+  "design": "saraifo",
+  "core": "light",
+  "finish": "oiled",
+  "label": true,
+  "flag": true,
+  "flagC": "f00",
+  "engr": "",
+  "cap": "ebony",
+  "inlay": "saraifo"
+ },
+ "density": {
+  "handle": {
+   "boxwood": 1033.2,
+   "saraifo": 998.7,
+   "padauk": 800.2,
+   "hornbeam": 754.7,
+   "oak": 716.4,
+   "plumwood": 702.9,
+   "zebrano": 681.4,
+   "pearwood": 675.1,
+   "walnut": 578.1,
+   "maple": 527.9,
+   "cherry": 512.0
+  },
+  "cap": {
+   "ebony": 1337.3,
+   "bowwood": 1033.2,
+   "padauk": 800.2,
+   "hornbeam": 754.7
+  }
+ },
+ "weight": {
+  "handleVolume": {
+   "Flared": {
+    "MIN": 12801.1,
+    "MED": 16186.3,
+    "MAX": 20395.6
+   },
+   "Straight": {
+    "MIN": 11985.2,
+    "MED": 16090.3,
+    "MAX": 19113.9
+   },
+   "Anatomic": {
+    "MIN": 12546.8,
+    "MED": 17117.3,
+    "MAX": 20069.2
+   },
+   "Penhold": {
+    "MIN": 9523.4,
+    "MED": 12846.0,
+    "MAX": 16307.2
+   }
+  },
+  "buttVolume": {
+   "Flared": 2735.5,
+   "Straight": 1847.3,
+   "Anatomic": 2539.4,
+   "Penhold": 2186.3
+  },
+  "blade": {
+   "OPUS 1": {
+    "Flared": {
+     "MIN": 62.61,
+     "MED": 64.43,
+     "MAX": 66.01
+    },
+    "Straight": {
+     "MIN": 62.51,
+     "MED": 64.76,
+     "MAX": 66.12
+    },
+    "Anatomic": {
+     "MIN": 62.51,
+     "MED": 64.76,
+     "MAX": 65.91
+    },
+    "Penhold": {
+     "MIN": 62.5,
+     "MED": 64.22,
+     "MAX": 65.03
+    }
+   },
+   "PALIS": {
+    "Flared": {
+     "MIN": 62.51,
+     "MED": 64.33,
+     "MAX": 65.9
+    },
+    "Straight": {
+     "MIN": 62.41,
+     "MED": 64.66,
+     "MAX": 66.02
+    },
+    "Anatomic": {
+     "MIN": 62.41,
+     "MED": 64.66,
+     "MAX": 65.81
+    },
+    "Penhold": {
+     "MIN": 62.4,
+     "MED": 64.12,
+     "MAX": 64.93
+    }
+   },
+   "WAVE C": {
+    "Flared": {
+     "MIN": 69.34,
+     "MED": 71.36,
+     "MAX": 73.11
+    },
+    "Straight": {
+     "MIN": 69.23,
+     "MED": 71.73,
+     "MAX": 73.24
+    },
+    "Anatomic": {
+     "MIN": 69.23,
+     "MED": 71.72,
+     "MAX": 73.0
+    },
+    "Penhold": {
+     "MIN": 69.22,
+     "MED": 71.13,
+     "MAX": 72.02
+    }
+   },
+   "PULSE C": {
+    "Flared": {
+     "MIN": 62.1,
+     "MED": 63.91,
+     "MAX": 65.47
+    },
+    "Straight": {
+     "MIN": 62.0,
+     "MED": 64.24,
+     "MAX": 65.59
+    },
+    "Anatomic": {
+     "MIN": 62.01,
+     "MED": 64.24,
+     "MAX": 65.38
+    },
+    "Penhold": {
+     "MIN": 62.0,
+     "MED": 63.71,
+     "MAX": 64.5
+    }
+   },
+   "ARION IN": {
+    "Flared": {
+     "MIN": 65.88,
+     "MED": 67.79,
+     "MAX": 69.45
+    },
+    "Straight": {
+     "MIN": 65.77,
+     "MED": 68.14,
+     "MAX": 69.58
+    },
+    "Anatomic": {
+     "MIN": 65.77,
+     "MED": 68.14,
+     "MAX": 69.35
+    },
+    "Penhold": {
+     "MIN": 65.76,
+     "MED": 67.58,
+     "MAX": 68.42
+    }
+   },
+   "ARION OUT": {
+    "Flared": {
+     "MIN": 67.42,
+     "MED": 69.38,
+     "MAX": 71.08
+    },
+    "Straight": {
+     "MIN": 67.31,
+     "MED": 69.74,
+     "MAX": 71.2
+    },
+    "Anatomic": {
+     "MIN": 67.31,
+     "MED": 69.73,
+     "MAX": 70.97
+    },
+    "Penhold": {
+     "MIN": 67.3,
+     "MED": 69.16,
+     "MAX": 70.02
+    }
+   },
+   "ZERION IN": {
+    "Flared": {
+     "MIN": 69.61,
+     "MED": 71.63,
+     "MAX": 73.39
+    },
+    "Straight": {
+     "MIN": 69.5,
+     "MED": 72.0,
+     "MAX": 73.52
+    },
+    "Anatomic": {
+     "MIN": 69.5,
+     "MED": 72.0,
+     "MAX": 73.28
+    },
+    "Penhold": {
+     "MIN": 69.49,
+     "MED": 71.4,
+     "MAX": 72.3
+    }
+   },
+   "ZERION OUT": {
+    "Flared": {
+     "MIN": 69.84,
+     "MED": 71.87,
+     "MAX": 73.63
+    },
+    "Straight": {
+     "MIN": 69.73,
+     "MED": 72.25,
+     "MAX": 73.76
+    },
+    "Anatomic": {
+     "MIN": 69.73,
+     "MED": 72.24,
+     "MAX": 73.52
+    },
+    "Penhold": {
+     "MIN": 69.72,
+     "MED": 71.64,
+     "MAX": 72.54
+    }
+   }
+  },
+  "label": 2.2,
+  "flag": 0,
+  "finishOil": 0
+ }
+}
