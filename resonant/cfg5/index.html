@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/[?&]embed=1/.test(location.search)&&document.documentElement.classList.add("embed")</script>
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>RESONANT · Blade Configurator</title>
@@ -222,6 +223,9 @@ body.ab-vert .abL{max-width:calc(100% - 32px)}
 body.ab #wm,body.ab .crumb,body.ab .tl{opacity:0;pointer-events:none}
 @media (max-width:860px){.tr{right:56px;top:10px}.seg.bgsel button{padding:7px 8px;font-size:11px}#hotCard{left:8px;right:8px;width:auto;bottom:54px;padding:11px 14px}#hotCard b{font-size:15px;margin:3px 0}#hotCard p{font-size:12px;line-height:1.4}#wm{top:42%}.abL{padding:7px 9px;gap:7px;max-width:calc(50% - 14px)}#abA{left:8px;top:96px}#abB{left:calc(50% + 6px);top:96px}.abL i{width:22px;height:22px;font-size:11px}.abL b{font-size:11.5px}.abL span{display:none}.abL em{font-size:10.5px}.af .bal{display:none}}
 
+/* inside the shop page, under the website navigation: no own top bar */
+html.embed header{display:none}
+html.embed main,html.embed #proposal{top:0!important}
 /* loader */
 .load{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .6s .1s}
 .load div{width:220px;text-align:center;font:700 11px/1 Archivo;font-stretch:125%;letter-spacing:.42em}
