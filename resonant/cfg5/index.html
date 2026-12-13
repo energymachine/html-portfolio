@@ -239,15 +239,16 @@ body.ready .load{opacity:0;pointer-events:none}
   main{top:52px;grid-template-columns:1fr;grid-template-rows:1fr auto}
   #proposal{top:52px}
   #stage{min-height:0}
-  aside{border-left:0;border-top:1px solid var(--line);height:48vh;transition:height .3s}
+  aside{border-left:0;border-top:1px solid var(--line);height:58vh;transition:height .3s}
   body.collapsed aside{height:150px}
   #sheetToggle{display:block;all:unset;position:absolute;left:50%;top:-1px;transform:translate(-50%,-50%);width:56px;height:16px;border-radius:9px;background:#faf9f7;border:1px solid var(--line);cursor:pointer;z-index:2}
   #sheetToggle:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:3px;border-radius:3px;background:rgba(0,0,0,.25)}
   .ah{padding:12px 16px 0}.ah .k{display:none}.ah h1{font-size:21px;margin:2px 0 8px}
   .abody{padding:0 16px 10px}
-  .af{padding:10px 16px 12px}
-  .sum{padding:8px 12px}.sum div b{font-size:18px}
-  .acts{margin-top:8px}.acts button{padding:10px 12px}
+  .sum{padding:6px 12px}.sum div b{font-size:17px}
+  .acts{margin-top:6px}.acts button{padding:9px 12px}
+  .af{padding:8px 16px 10px}
+  #xLegend{top:54px;bottom:auto;font-size:11px;padding:5px 11px}#xLegend .xl1{display:none}
   .views{bottom:10px}.views button{padding:7px 9px;font-size:12px}
   .hint{display:none}
   .cart{grid-template-columns:1fr}
@@ -284,7 +285,7 @@ body.ready .load{opacity:0;pointer-events:none}
     <canvas id="c" tabindex="0" aria-label="3D blade. Drag to rotate in any direction, scroll or pinch to zoom."></canvas>
     <div id="labs"></div>
     <div id="hots"></div>
-    <div id="balTag"><div>Balance <b>–</b></div></div>
+    <div id="balTag" style="display:none!important"><div>Balance <b>–</b></div></div>
     <div id="abDiv"></div><div class="abL" id="abA"></div><div class="abL" id="abB"></div>
     <div id="introCap">ASSEMBLING · BLADE · 2 HANDLE HALVES · END CAP</div>
     <div id="hotCard"><button class="x2" aria-label="Close">×</button><small>DETAIL</small><b></b><p></p><div class="tnav"><button data-t="-1">‹ Back</button><button data-t="1">Next ›</button></div></div>
@@ -293,10 +294,10 @@ body.ready .load{opacity:0;pointer-events:none}
     <div class="tr"><div class="seg bgsel" aria-label="Backdrop"><button data-bgm="studio" aria-pressed="true">Studio</button><button data-bgm="night">Night</button></div></div>
     <button class="iconbtn" id="fs" title="Fullscreen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1c1916" stroke-width="1.6"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg></button>
     <div id="toast"></div>
-    <div id="xLegend" hidden><b>X-ray</b> handle shells see-through · <i></i> hollow space inside the handle · <span id="xlSolid">solid handle: no hollow space</span></div>
+    <div id="xLegend" hidden><b>X-ray</b><span class="xl1"> handle shells see-through ·</span> <i></i> hollow space<span class="xl1"> inside the handle</span><span id="xlSolid"> · solid handle: no hollow space</span></div>
     <div class="hint">Drag in any direction · scroll / pinch to zoom at the cursor · right-drag or two fingers to pan · double-click resets</div>
     <nav class="views" aria-label="Views">
-      <button data-view="hero" class="on">3/4</button><button data-view="front">Front</button><button data-view="back">Back</button><button data-view="edge">Edge</button><button data-view="handle">Handle</button><button data-view="butt">Butt</button>
+      <button data-view="front">Front</button><button data-view="hero" class="on">3/4</button><button data-view="edge">Edge</button><button data-view="back">Back</button><button data-view="handle">Handle</button><button data-view="butt">Butt</button>
       <span class="sep"></span><button data-view="layers">Layers</button><button data-view="xray">X-ray</button><button data-view="spin">360°</button>
     </nav>
   </section>
@@ -352,8 +353,8 @@ body.ready .load{opacity:0;pointer-events:none}
       <div class="step" data-s="3">
         <div class="sec"><h3>Inside the handle <em>affects weight</em></h3>
           <div class="grid3"><button class="chip" data-k="core" data-v="solid">Solid<small>heavy · MAX</small></button><button class="chip" data-k="core" data-v="medium">Partly hollow<small>medium · MED</small></button><button class="chip" data-k="core" data-v="light">Max hollow<small>light · MIN</small></button></div>
-          <p class="note">Same outer shape, more or less wood inside. In this step the handle opens up: the two shells, the blade and the end cap move apart, and the hollow space (in the shells and through the blade) is shown in orange. A lighter handle = more head-heavy balance.</p>
-          <label class="row" style="border:0;padding-bottom:0"><span>Show balance point on the blade<small>Calculated from the blade and handle construction and the wood densities</small></span><span class="sw"><input type="checkbox" id="balShow"><i></i></span></label>
+          <p class="note">Same outer shape, more or less wood inside. In this step the handle opens up: the two shells, the blade and the end cap move apart, and the hollow space (in the shells and through the blade) is shown in orange.</p>
+          <label class="row" style="display:none"><span class="sw"><input type="checkbox" id="balShow"><i></i></span></label>
         </div>
         <button class="next" data-step="4">Next: extras →</button><button class="back" data-step="2">Back</button>
       </div>
@@ -372,7 +373,7 @@ body.ready .load{opacity:0;pointer-events:none}
     </div>
     <div class="af">
       <div class="sum"><div><small>Price</small><b id="vPrice">€0</b></div><div><small>Est. weight</small><b id="vW">0 g</b><b><span>±5 g</span></b></div><button id="bdBtn">Details</button></div>
-      <div class="bal"><div class="top"><span>Balance point · from the butt</span><b id="vBal">–</b></div><div class="gauge"><span id="balDot"></span></div><div class="ends"><span>handle-heavy</span><span id="balFeel">standard balance</span><span>head-heavy</span></div></div>
+      <div class="bal" style="display:none!important"><div class="top"><span>Balance point · from the butt</span><b id="vBal">–</b></div><div class="gauge"><span id="balDot"></span></div><div class="ends"><span>handle-heavy</span><span id="balFeel">standard balance</span><span>head-heavy</span></div></div>
       <div id="bdBox"><table id="bd"></table></div>
       <div class="acts"><button id="cart">Add to cart</button><button id="share">Share</button><button id="png">Image</button></div>
     </div>
