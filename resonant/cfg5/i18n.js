@@ -26,7 +26,7 @@
     'Next: handle →': 'Weiter: Griff →', 'Next: build →': 'Weiter: Aufbau →', 'Next: extras →': 'Weiter: Extras →',
     'Handle shape': 'Griffform', 'Flared': 'Flared', 'Straight': 'Straight', 'Anatomic': 'Anatomic', 'Penhold': 'Penhold',
     'Wood design': 'Holzdesign', 'stripes run along the handle · any shape': 'Streifen verlaufen längs des Griffs · jede Form',
-    'About this wood': 'Über dieses Holz', 'Handle wood': 'Griffholz', 'Starts from SaRaiFo with three hornbeam veneers': 'Ausgangspunkt SaRaiFo mit drei Hainbuchen-Furnieren', 'choose wood and width of every stripe': 'Holz und Breite jedes Streifens wählbar', 'Custom stripes': 'Eigene Streifen',
+    'About this wood': 'Über dieses Holz', 'Show balance point on the blade': 'Balancepunkt auf dem Holz anzeigen', 'Calculated from the blade and handle construction and the wood densities': 'Berechnet aus dem Aufbau von Holz und Griff und den Holzdichten', 'Balance point': 'Balancepunkt', 'Balance': 'Balance', 'Calculated from the construction of blade and handle and the wood densities. A hollow handle or a different wood moves it.': 'Berechnet aus dem Aufbau von Holz und Griff und den Holzdichten. Ein hohler Griff oder ein anderes Holz verschiebt ihn.', 'Handle wood': 'Griffholz', 'Starts from SaRaiFo with three hornbeam veneers': 'Ausgangspunkt SaRaiFo mit drei Hainbuchen-Furnieren', 'choose wood and width of every stripe': 'Holz und Breite jedes Streifens wählbar', 'Custom stripes': 'Eigene Streifen',
     'Starts from SaRaiFo with three hornbeam veneers · choose wood and width of every stripe': 'Ausgangspunkt SaRaiFo mit drei Hainbuchen-Furnieren · Holz und Breite jedes Streifens wählbar',
     'Stripes, left to right': 'Streifen, von links nach rechts', 'Symmetric': 'Symmetrisch', '+ Add stripe': '+ Streifen hinzufügen',
     'Reset stripes': 'Streifen zurücksetzen', 'Stripes reset to the basic design': 'Streifen auf das Grunddesign zurückgesetzt',
@@ -40,7 +40,7 @@
     'oiled': 'geölt', 'untreated': 'unbehandelt',
     'Inside the handle': 'Im Inneren des Griffs', 'Solid': 'Massiv', 'Partly hollow': 'Teilweise hohl', 'Max hollow': 'Maximal hohl',
     'heavy · MAX': 'schwer · MAX', 'medium · MED': 'mittel · MED', 'light · MIN': 'leicht · MIN', 'affects weight': 'beeinflusst das Gewicht',
-    'Same outer shape, more or less wood inside. In this step the handle opens up: the two shells, the blade and the end cap move apart, and the hollow space (in the shells and through the blade) is shown in orange.': 'Gleiche Aussenform, mehr oder weniger Holz im Inneren. In diesem Schritt öffnet sich der Griff: Die beiden Schalen, das Holz und die Endkappe bewegen sich auseinander, und der Hohlraum (in den Schalen und durch das Holz) wird orange angezeigt.',
+    'Same outer shape, more or less wood inside. In this step the handle opens up: the two shells, the blade and the end cap move apart, and the hollow space (in the shells and through the blade) is shown in orange. A lighter handle = more head-heavy balance.': 'Gleiche Aussenform, mehr oder weniger Holz im Inneren. In diesem Schritt öffnet sich der Griff: Die beiden Schalen, das Holz und die Endkappe bewegen sich auseinander, und der Hohlraum (in den Schalen und durch das Holz) wird orange angezeigt. Ein leichterer Griff = kopflastigere Balance.',
     'Model label': 'Modell-Aufkleber', 'Sticker on the front of the handle': 'Aufkleber vorne auf dem Griff',
     'Flag': 'Flagge', 'Epoxy badge on the back of the handle': 'Epoxid-Plakette hinten auf dem Griff',
     'Engraving': 'Gravur', 'blade face, serial area': 'Holzfläche, beim Seriennummer-Bereich', 'Your name (max 12)': 'Dein Name (max. 12)',
@@ -104,6 +104,7 @@
     [/^Inner stripes are limited to (.+) mm in total$/, function (m) { return 'Innere Streifen sind auf insgesamt ' + m[1] + ' mm begrenzt'; }],
     [/^(.+): estimated weight (.+) g → (.+) g \(±5 g\)\.$/, function (m) { return tr(m[1]) + ': geschätztes Gewicht ' + m[2] + ' g → ' + m[3] + ' g (±5 g).'; }],
     [/^(.+) × (\d+) px$/, function (m) { return m[0]; }],
+    [/^balance (\d+) mm( from the butt)?$/, function (m) { return 'Balance ' + m[1] + ' mm' + (m[2] ? ' vom Griffende' : ''); }],
     [/^(.+) with medallion$/, function (m) { return tr(m[1]) + ' mit Medaillon'; }]
   ];
   var SEPS = [' · ', ' + ', ', '];
