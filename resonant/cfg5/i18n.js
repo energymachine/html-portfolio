@@ -124,6 +124,7 @@
     return s;
   }
   window.RSN_T = tr;
+  window.RSN_ADD = function (en, de) { if (en && de) D[en] = de; };
   var done = new WeakMap();
   function node(n) {
     if (n.nodeType === 3) {

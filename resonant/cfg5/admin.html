@@ -76,7 +76,9 @@ input.bad{border-color:#d33;background:#fff4f4}
 
 <section id="wh"><h2>Handle volume</h2><p class="h">mm³ of wood in one handle shell, per handle shape and core. Handle weight = 2 shells × volume × density.</p><div class="scroll"><table id="tHandle"></table></div></section>
 
-<section id="wb"><h2>Blade weights</h2><p class="h">Grams, per model, handle shape and core (the core changes the cavity in the blade).</p><div class="scroll"><table id="tBlade"></table></div></section>
+<section id="wb"><h2>Blade models</h2><p class="h">Volume and density of each blade (solid blade, without handle). Blade weight = (blade volume − hollow channel below) × density. The values first shown are calculated from your earlier weight table; replace them with the real values from Fusion.</p><div class="scroll"><table id="tBlade"></table></div></section>
+<section id="wc"><h2>Hollow channel in the blade</h2><p class="h">cm³ of blade wood removed for the hollow handle core, per handle shape and core (the same for every model). Use 0 where nothing is removed.</p><div class="scroll"><table id="tCav"></table></div></section>
+<section id="ww"><h2>Wood names and descriptions</h2><p class="h">Rename the woods or change their description in the configurator. Leave a field empty to keep the standard text. The German fields are used on the German website.</p><div class="scroll"><table id="tWood"></table></div></section>
 
 <section id="wo"><h2>Other weights</h2><p class="h">End-cap volume per shape (mm³, weight = volume × end-cap density) and small parts (g).</p><div class="scroll"><table id="tButt"></table></div><div class="grid" id="gOther" style="margin-top:14px"></div></section>
 </main>
@@ -178,14 +180,34 @@ function render() {
     for (const [c] of CORES) { const d = document.createElement("td"); d.className = "g"; d.appendChild(num(C.weight.handleVolume[s], c)); tr.appendChild(d); }
     const u = document.createElement("td"); u.className = "unit"; u.textContent = "mm³"; tr.appendChild(u); hb.appendChild(tr); }
   th.appendChild(hb);
-  // blade weights
-  const tbl = $("#tBlade");
-  tbl.innerHTML = "<thead><tr><th></th>" + SHAPES.map((s) => `<th class="g" colspan="3">${s}</th>`).join("") + "</tr><tr><th>Model</th>" + SHAPES.map(() => CORES.map(([, n], i) => `<th class="${i ? "" : "g"}" style="font-weight:500">${n.replace(" hollow", "")}</th>`).join("")).join("") + "</tr></thead>";
+  // blade models: volume and density
+  const tbl = $("#tBlade"); tbl.innerHTML = "<thead><tr><th>Model</th><th>Volume</th><th>Density</th><th>Weight (Flared, solid)</th></tr></thead>";
   const bb = document.createElement("tbody");
-  for (const m of Object.keys(C.weight.blade)) { const tr = document.createElement("tr"); const a = document.createElement("th"); a.textContent = m; tr.appendChild(a);
-    for (const s of SHAPES) CORES.forEach(([c], i) => { const d = document.createElement("td"); if (!i) d.className = "g"; d.appendChild(num(C.weight.blade[m][s], c)); tr.appendChild(d); });
-    bb.appendChild(tr); }
+  for (const m of Object.keys(C.weight.bladeModel)) {
+    const bm = C.weight.bladeModel[m], tr = document.createElement("tr"), a = document.createElement("th"); a.textContent = m; tr.appendChild(a);
+    const out = document.createElement("td"); out.className = "unit";
+    const upd = () => { out.textContent = ((+bm.volume - +(C.weight.bladeCavity.Flared.MAX || 0)) * +bm.density).toFixed(1) + " g"; };
+    const v = num(bm, "volume"), d = num(bm, "density"); v.addEventListener("input", upd); d.addEventListener("input", upd);
+    const t1 = document.createElement("td"); t1.append(v, " cm³"); const t2 = document.createElement("td"); t2.append(d, " g/cm³");
+    tr.append(t1, t2, out); upd(); bb.appendChild(tr);
+  }
   tbl.appendChild(bb);
+  const tc = $("#tCav"); tc.innerHTML = "<thead><tr><th></th>" + CORES.map(([, n]) => `<th class="g">${n}</th>`).join("") + "<th></th></tr></thead>";
+  const cb = document.createElement("tbody");
+  for (const s of SHAPES) { const tr = document.createElement("tr"); const a = document.createElement("th"); a.textContent = s; tr.appendChild(a);
+    for (const [c] of CORES) { const d = document.createElement("td"); d.className = "g"; const i = num(C.weight.bladeCavity[s], c); i.addEventListener("input", () => render.blades && render.blades()); d.appendChild(i); tr.appendChild(d); }
+    const u = document.createElement("td"); u.className = "unit"; u.textContent = "cm³"; tr.appendChild(u); cb.appendChild(tr); }
+  tc.appendChild(cb);
+  // wood names / descriptions
+  const tw = $("#tWood"); tw.innerHTML = "<thead><tr><th>Wood</th><th>Name</th><th>Description</th><th>Name (DE)</th><th>Description (DE)</th></tr></thead>";
+  const wb = document.createElement("tbody");
+  for (const [w, n] of Object.entries(Object.assign({}, WOODS, {ebony: "Ebony"}))) {
+    const t = C.woodText[w] = C.woodText[w] || {}, tr = document.createElement("tr"), a = document.createElement("th"); a.textContent = n; tr.appendChild(a);
+    for (const k of ["n", "d", "nDe", "dDe"]) { const td = document.createElement("td"), i = document.createElement("input"); i.type = "text"; i.value = t[k] || ""; i.placeholder = k[0] === "n" ? "unchanged" : "unchanged";
+      i.style.minWidth = k[0] === "d" ? "220px" : "120px"; i.addEventListener("input", () => { const v = i.value.trim(); v ? (t[k] = v) : delete t[k]; setDirty(true); }); td.appendChild(i); tr.appendChild(td); }
+    wb.appendChild(tr);
+  }
+  tw.appendChild(wb);
   // butt + other
   const tbt = $("#tButt"); tbt.innerHTML = "<thead><tr><th>End-cap volume</th>" + SHAPES.map((s) => `<th class="g">${s}</th>`).join("") + "<th></th></tr></thead>";
   const btr = document.createElement("tr"); const bh = document.createElement("th"); bh.textContent = "Volume"; btr.appendChild(bh);
@@ -197,11 +219,22 @@ function render() {
   gO.appendChild(field("Flag badge", num(C.weight, "flag"), "g"));
   gO.appendChild(field("Oil finish", num(C.weight, "finishOil"), "g"));
 }
+// older data has only a weight table: derive blade volume, density and the hollow channel from it once
+function upgrade(c) {
+  const W = c.weight, B = W.blade || {};
+  c.woodText = c.woodText || {};
+  if (W.bladeModel && W.bladeCavity) return;
+  const ref = B["OPUS 1"] ? "OPUS 1" : Object.keys(B)[0], rho0 = 0.6;
+  const dW = (m) => B[m].Flared.MAX - B[m].Flared.MIN, Vc = dW(ref) / rho0;
+  const rho = {}; for (const m in B) rho[m] = dW(m) > 0 ? dW(m) / Vc : rho0;
+  W.bladeCavity = {}; for (const s of SHAPES) { W.bladeCavity[s] = {}; for (const [k] of CORES) { let t = 0, n = 0; for (const m in B) { t += (B[m].Flared.MAX - B[m][s][k]) / rho[m]; n++; } W.bladeCavity[s][k] = Math.round((t / n) * 100) / 100; } }
+  W.bladeModel = {}; for (const m in B) W.bladeModel[m] = { volume: Math.round((B[m].Flared.MAX / rho[m]) * 10) / 10, density: Math.round(rho[m] * 1000) / 1000 };
+}
 async function load(fromServer) {
   let c = null;
   if (!fromServer) try { c = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
   if (!c) c = await fetch(API || "config.json", {cache: "no-store", credentials: "same-origin"}).then((r) => r.json());
-  C = c; render(); setDirty(false);
+  C = c; upgrade(C); render(); setDirty(false);
 }
 if (API) {
   const b = document.createElement("button"); b.id = "bPub"; b.className = "pri"; b.textContent = "Publish";
