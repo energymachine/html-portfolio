@@ -20,9 +20,9 @@ let wl;const world=()=>wl||(wl=new Promise((ok,no)=>{const c=document.createElem
 const mk=async h=>{const W=await world();const w=new W(h);w.cv.addEventListener('webglcontextlost',()=>h.classList.remove('live'));return w};
 const ready=f=>document.readyState==='complete'?setTimeout(f,60):addEventListener('load',()=>setTimeout(f,60));
 const follow=(el,w)=>el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=el.getBoundingClientRect();w.aim((e.clientX-b.left)/b.width*2-1,(e.clientY-b.top)/b.height*2-1)});
-let heroW=null;const hs=$('#stage');if(hs)ready(async()=>{let w;try{w=heroW=await mk(hs)}catch{return}
+let heroW=null;const hs=$('#stage'),heroP=hs&&new Promise(ok=>ready(async()=>{try{ok(heroW=await mk(hs))}catch{ok(null)}}));if(hs)heroP.then(w=>{if(!w)return;
  const cap=$('.cap'),C={capsule:L('You discover a medicine','医薬品を発見する'),open:L('Each bead is a safety report','一粒一粒が、安全性報告'),cases:L('Every case, most urgent first','すべての症例を、緊急度順に'),reports:L('Every period, reported','すべての期間を、報告書に'),signal:L('One signal, found','見つかった、ひとつのシグナル')};let own=true;
- const show=(s,ms)=>{cap.textContent=C[s];return w.to(s,ms)};w.draw('capsule','capsule',1);hs.classList.add('live');cap.textContent=C.capsule;w.nudge(.035);setTimeout(()=>own&&show('open',2300),1300);
+ const show=(s,ms)=>{cap.textContent=C[s];return w.to(s,ms)};w.draw('capsule','capsule',1);hs.classList.add('live');cap.textContent=C.capsule;w.nudge(.035);setTimeout(()=>own&&!w.hold&&show('open',2300),1300);
  follow($('.hero'),w);addEventListener('scroll',()=>scrollY<innerHeight&&w.scroll(scrollY/innerHeight),{passive:true});$$('[data-dots]').forEach(a=>{const on=()=>{own=false;show(a.dataset.dots,1500)},off=()=>show('open',1500);a.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&on());a.addEventListener('focus',on);a.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&off());a.addEventListener('blur',off)});
  let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;w.size();w.redraw()}})});
 /* entrances, counters and tilt. All of it is decoration on content that is already there */
@@ -44,7 +44,7 @@ const film=$('#film');if(film){const cv=$('canvas',film),sc=$('.scr',film),cc=$(
  const label=()=>pp.textContent=run?L('Pause','一時停止'):L('Play','再生');
  const tick=n=>{if(!run)return;t+=Math.min(.1,(n-last)/1000);last=n;if(t>=T+5){t=T+5;run=false;label();if(!done){done=true;track('film_complete')}}paint();requestAnimationFrame(tick)};
  const play=o=>{if(o&&t>=T+5)t=0;run=o;label();if(o){if(!started){started=true;track('film_start')}last=performance.now();requestAnimationFrame(tick)}};
- rg.max=T+5;$$('[data-film]').forEach(b=>b.onclick=()=>{from=b;film.showModal();const go=()=>{t=0;paint();play(true)};if(F){F.mount&&F.mount(sc);F.size();go();return}(async()=>{try{F=heroW||await mk(sc);F.hold=true;F.mount(sc);sc.classList.add('live')}catch{try{F=new Field(cv,1100)}catch{sc.hidden=true;$('details',film).open=true;return}}go()})()});
+ rg.max=T+5;$$('[data-film]').forEach(b=>b.onclick=()=>{from=b;film.showModal();const go=()=>{t=0;paint();play(true)};if(F){F.mount&&F.mount(sc);F.size();go();return}(async()=>{try{F=(hs&&await heroP)||await mk(sc);if(!film.open)return void(F=null);cancelAnimationFrame(F.f);F.busy=false;F.hold=true;F.mount(sc);sc.classList.add('live')}catch{try{F=new Field(cv,1100)}catch{sc.hidden=true;$('details',film).open=true;return}}go()})()});
  pp.onclick=()=>play(!run);rg.oninput=()=>{t=+rg.value;paint()};$('[data-cc]',film).onclick=e=>{const o=cc.parentNode.hidden;cc.parentNode.hidden=!o;e.target.setAttribute('aria-pressed',String(o))};
  $('[data-x]',film).onclick=()=>film.close();film.addEventListener('close',()=>{run=false;if(heroW&&F===heroW){heroW.mount(hs);heroW.hold=false;heroW.draw('open','open',1)}from?.focus()});addEventListener('resize',()=>{if(film.open&&F){F.size();paint()}})}
 /* example windows */
